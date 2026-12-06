@@ -14,3 +14,8 @@ if ! grep -q fedora-multimedia <(dnf5 repolist); then
     dnf5 config-manager setopt fedora-multimedia.enabled=1 ||
         dnf5 config-manager addrepo --from-repofile="https://negativo17.org/repos/fedora-multimedia.repo"
 fi
+
+# -- Install base packages pre-shipped in Fedora Kinoite/Silverblue --
+# bluez-obexd (and its dependency libical) is pre-installed on Kinoite/Silverblue
+# and required before Bazzite swaps in terra-bluez* using --repo terra-extras.
+dnf5 -y install bluez-obexd
