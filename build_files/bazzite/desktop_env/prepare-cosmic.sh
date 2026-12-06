@@ -10,9 +10,7 @@ echo "::group::Prepare COSMIC base image"
 trap 'echo "::endgroup::"' EXIT
 
 # -- Add negativo17 fedora-multimedia repo (pre-shipped in ublue-os base images) --
-if [[ ! -f /etc/yum.repos.d/fedora-multimedia.repo ]]; then
-    echo "==> Adding negativo17 fedora-multimedia repository..."
-    dnf5 -y config-manager addrepo \
-        --from-repofile=https://negativo17.org
-    dnf5 config-manager disable 'fedora-multimedia*'
+if ! grep -q fedora-multimedia <(dnf5 repolist); then
+    dnf5 config-manager setopt fedora-multimedia.enabled=1 ||
+        dnf5 config-manager addrepo --from-repofile="https://negativo17.org/repos/fedora-multimedia.repo"
 fi
