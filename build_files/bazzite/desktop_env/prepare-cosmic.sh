@@ -18,4 +18,12 @@ fi
 # -- Install base packages pre-shipped in Fedora Kinoite/Silverblue --
 # bluez-obexd (and its dependency libical) is pre-installed on Kinoite/Silverblue
 # and required before Bazzite swaps in terra-bluez* using --repo terra-extras.
-dnf5 -y install bluez-obexd
+if ! rpm -q bluez-obexd >/dev/null 2>&1; then
+    dnf5 -y install bluez-obexd
+fi
+
+# -- Remove conflicting ublue-os packages pre-installed on BlueBuild's base image --
+# ublue-os-udev-rules ships 71-uinput-dev-early-creation.rules which conflicts with game-devices-udev.
+if rpm -q ublue-os-udev-rules >/dev/null 2>&1; then
+    dnf5 -y remove ublue-os-udev-rules
+fi
