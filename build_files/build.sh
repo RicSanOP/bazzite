@@ -13,6 +13,9 @@ echo "Build dx     = ${BUILD_DX}"
 echo ""
 
 # Desktop/Core builds
+if [[ "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
+    /ctx/bazzite/desktop_env/prepare-cosmic.sh
+fi
 /ctx/bazzite/build.sh
 
 # Deck builds
