@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from build import IMAGES as _BUILD_IMAGES
 from build import sbom_packages
 
-REGISTRY = "ghcr.io/ublue-os/"
+REGISTRY = "ghcr.io/RicSanOP/"
 
 IMAGES = sorted(_BUILD_IMAGES)
 
@@ -43,6 +43,7 @@ OTHER_NAMES = {
     "deck": "### Deck Images\n| | Name | Previous | New |\n| --- | --- | --- | --- |{changes}\n\n",
     "kde": "### KDE Images\n| | Name | Previous | New |\n| --- | --- | --- | --- |{changes}\n\n",
     "gnome": "### Gnome Images\n| | Name | Previous | New |\n| --- | --- | --- | --- |{changes}\n\n",
+    "cosmic": "### COSMIC Images\n| | Name | Previous | New |\n| --- | --- | --- | --- |{changes}\n\n",
     "nvidia": "### Nvidia Images\n| | Name | Previous | New |\n| --- | --- | --- | --- |{changes}\n\n",
     "dx": "### DX Images\n| | Name | Previous | New |\n| --- | --- | --- | --- |{changes}\n\n",
 }
@@ -79,6 +80,7 @@ CHANGELOG_FORMAT = """\
 | **UUPD** | {pkgrel:uupd} |
 | **Gnome** | {pkgrel:gnome-control-center-filesystem} |
 | **KDE** | {pkgrel:plasma-desktop} |
+| **COSMIC** | {pkgrel:cosmic-comp} |
 | **Waydroid** | {pkgrel:waydroid} |
 | **Waydroid (Nvidia)** | {pkgrel:waydroid-nvidia} |
 | **Nvidia Open** | {pkgrel:nvidia-kmod-common} |
@@ -113,6 +115,7 @@ BLACKLIST_VERSIONS = [
     "bazaar",
     "gnome-control-center-filesystem",
     "plasma-desktop",
+    "cosmic-comp",
     "atheros-firmware",
     "nvidia-kmod-common",
     "nvidia-kmod-common-lts",
@@ -131,6 +134,8 @@ def get_images():
 
         if "gnome" in img:
             de = "gnome"
+        elif "cosmic" in img:
+            de = "cosmic"
         else:
             de = "kde"
 
@@ -404,6 +409,8 @@ def get_package_groups(
             if t == "kde" and de != "kde":
                 continue
             if t == "gnome" and de != "gnome":
+                continue
+            if t == "cosmic" and de != "cosmic":
                 continue
             if t == "deck" and base != "deck":
                 continue

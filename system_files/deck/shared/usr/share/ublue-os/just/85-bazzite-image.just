@@ -146,38 +146,57 @@ restore-virtual-keyboard:
     BASE_IMAGE_NAME=$(jq -r '."base-image-name"' < $IMAGE_INFO)
     if [[ ${BASE_IMAGE_NAME} == 'silverblue' ]]; then
       gnome-extensions disable block-caribou-36@lxylxy123456.ercli.dev
+    elif [[ ${BASE_IMAGE_NAME} == 'cosmic' ]]; then
+      echo "COSMIC does not use a disabled stock virtual keyboard extension."
     else
       kwriteconfig6 --file kwinrc --group Wayland --key InputMethod /usr/share/applications/org.kde.plasma.keyboard.desktop
       kwriteconfig6 --file kwinrc --group Wayland --key VirtualKeyboardEnabled --type bool true
       echo "The Plasma virtual keyboard will be enabled after logging out and back in."
     fi
 
-# Restore the "Return to Gaming Mode" shortcut on the Desktop
+# Restore the "Return to Gaming Mode" shortcut
 restore-gamemode-shortcut:
     #!/usr/bin/bash
-    # Define paths
-    SHORTCUT_FILE="$HOME/Desktop/Return.desktop"
-    SKEL_FILE="/etc/skel/Desktop/Return.desktop"
-    # Check if the shortcut already exists
-    if [ -f "$SHORTCUT_FILE" ]; then
-      echo "The shortcut 'Return to Gaming Mode' already exists at $SHORTCUT_FILE."
+    IMAGE_INFO="/usr/share/ublue-os/image-info.json"
+    BASE_IMAGE_NAME=$(jq -r '."base-image-name"' < "$IMAGE_INFO")
+    case "${BASE_IMAGE_NAME}" in
+      kinoite)
+        SRC_FILE="/etc/skel/Desktop/Return.desktop"
+        DEST_FILE="$HOME/Desktop/Return.desktop"
+        TRUST_NOTE="Note: The first time you use the shortcut, it may ask you to trust it. Please accept."
+        ;;
+      silverblue)
+        echo "GNOME uses the Quick Settings menu to return to Gaming Mode."
+        exit 0
+        ;;
+      cosmic)
+        SRC_FILE="/usr/share/applications/return-to-gamemode.desktop"
+        DEST_FILE="${XDG_DATA_HOME:-$HOME/.local/share}/applications/return-to-gamemode.desktop"
+        TRUST_NOTE=""
+        ;;
+      *)
+        echo "Unsupported base image: ${BASE_IMAGE_NAME}"
+        exit 1
+        ;;
+    esac
+    if [ -f "$DEST_FILE" ]; then
+      echo "The shortcut 'Return to Gaming Mode' already exists at $DEST_FILE."
       echo "No changes were made."
       exit 0
     fi
-    # Check if the original file exists in skel
-    if [ ! -f "$SKEL_FILE" ]; then
-      echo "Error: The original file does not exist at $SKEL_FILE."
+    if [ ! -f "$SRC_FILE" ]; then
+      echo "Error: The original file does not exist at $SRC_FILE."
       echo "Unable to restore the shortcut."
       exit 1
     fi
-    # Copy the file from skel to the desktop
-    echo "Restoring the 'Return to Gaming Mode' shortcut from $SKEL_FILE..."
-    mkdir -p "$HOME/Desktop"  # Ensure the Desktop directory exists
-    cp "$SKEL_FILE" "$SHORTCUT_FILE"
-    # Ensure the file is executable
-    chmod +x "$SHORTCUT_FILE"
-    echo "Shortcut restored successfully at $SHORTCUT_FILE."
-    echo "Note: The first time you use the shortcut, it may ask you to trust it. Please accept."
+    echo "Restoring the 'Return to Gaming Mode' shortcut from $SRC_FILE..."
+    mkdir -p "$(dirname "$DEST_FILE")"
+    cp "$SRC_FILE" "$DEST_FILE"
+    chmod +x "$DEST_FILE"
+    echo "Shortcut restored successfully at $DEST_FILE."
+    if [ -n "$TRUST_NOTE" ]; then
+      echo "$TRUST_NOTE"
+    fi
 
 # Generate ignore configs for unknown external controllers not yet in our system-provided ignore list
 generate-inputplumber-ignorelist:

@@ -13,10 +13,12 @@ _install-system-flatpaks:
     BASE_IMAGE_NAME=$(jq -r '."base-image-name"' < $IMAGE_INFO)
     if [[ ${BASE_IMAGE_NAME} == 'silverblue' ]]; then
         FLATPAKS="gnome_flatpaks/flatpaks"
+    elif [[ ${BASE_IMAGE_NAME} == 'cosmic' ]]; then
+        FLATPAKS="cosmic_flatpaks/flatpaks"
     else
         FLATPAKS="kde_flatpaks/flatpaks"
     fi
-    FLATPAK_LIST="$(curl https://raw.githubusercontent.com/ublue-os/bazzite/main/installer/${FLATPAKS} | tr '\n' ' ')"
+    FLATPAK_LIST="$(curl https://raw.githubusercontent.com/RicSanOP/bazzite/cosmic/installer/${FLATPAKS} | tr '\n' ' ')"
     flatpak --system -y install --reinstall --or-update ${FLATPAK_LIST}
 
 alias toggle-ssh := ssh

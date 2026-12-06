@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Return to Gaming Mode
+Comment=Switch back to Steam Gaming Mode
+Exec=/usr/bin/return-to-gamemode
+Icon=steam
+Terminal=false
+Type=Application
+Categories=Game;System;

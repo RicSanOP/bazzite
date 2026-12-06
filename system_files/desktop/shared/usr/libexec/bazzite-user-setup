@@ -87,7 +87,7 @@ if [[ $BASE_IMAGE_NAME =~ "kinoite" ]]; then
       touch "$BAZZITE_CONFIG_DIR/framework-initialized"
     fi
   fi
-else
+elif [[ $BASE_IMAGE_NAME =~ "silverblue" ]]; then
   echo 'Running setup for Silverblue'
 
   echo "Enabling Bazaar Integration extension"
@@ -178,6 +178,27 @@ else
       touch "${XDG_DATA_HOME:-$HOME/.local/share}/Steam/.trackerignore"
     fi
   fi
+elif [[ $BASE_IMAGE_NAME =~ "cosmic" ]]; then
+  echo 'Running setup for COSMIC'
+
+  echo 'Setting up templates'
+  TEMPLATES_DIR=$(/usr/bin/xdg-user-dir TEMPLATES || true)
+  if [[ -z "$TEMPLATES_DIR" || "$TEMPLATES_DIR" == "$HOME" ]]; then
+    # xdg-user-dir might return only $HOME, in that case, use fallback $HOME/Templates.
+    echo "Using fallback '$HOME/Templates'"
+    TEMPLATES_DIR="$HOME/Templates"
+  fi
+  mkdir -p "$TEMPLATES_DIR"
+
+  if [[ ! -f "$TEMPLATES_DIR/vkBasalt.conf" && -f "/etc/vkBasalt.conf" ]]; then
+    ln -s "/etc/vkBasalt.conf" "$TEMPLATES_DIR/vkBasalt.conf"
+  fi
+  if [[ ! -f "$TEMPLATES_DIR/dxvk.conf" && -f "/etc/dxvk-example.conf" ]]; then
+    ln -s "/etc/dxvk-example.conf" "$TEMPLATES_DIR/dxvk.conf"
+  fi
+  if [[ ! -f "$TEMPLATES_DIR/MangoHud.conf" && -f "/usr/share/doc/mangohud/MangoHud.conf.example" ]]; then
+    ln -s "/usr/share/doc/mangohud/MangoHud.conf.example" "$TEMPLATES_DIR/MangoHud.conf"
+  fi
 fi
 
 # Deck Build Setup
@@ -206,8 +227,10 @@ if [[ $IMAGE_NAME =~ "deck" ]]; then
   # session.
   if [[ "${BASE_IMAGE_NAME}" == "kinoite" ]]; then
     DEFAULT_DESKTOP_SESSION="plasma.desktop"
-  else
+  elif [[ "${BASE_IMAGE_NAME}" == "silverblue" ]]; then
     DEFAULT_DESKTOP_SESSION="gnome.desktop"
+  elif [[ "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
+    DEFAULT_DESKTOP_SESSION="cosmic.desktop"
   fi
   steamosctl set-default-desktop-session "${DEFAULT_DESKTOP_SESSION}"
   echo "Set default desktop session to: ${DEFAULT_DESKTOP_SESSION}"
@@ -256,10 +279,12 @@ if [[ $IMAGE_NAME =~ "deck" ]]; then
           }
         }
       '
-    else
+    elif [[ $BASE_IMAGE_NAME =~ "silverblue" ]]; then
       echo "Enabling TDP Control & Add-to-Steam extension on GNOME"
       gnome-extensions enable add-to-steam@pupper.space
       gnome-extensions enable tdp-control@opengamingcollective.org
+    elif [[ $BASE_IMAGE_NAME =~ "cosmic" ]]; then
+      echo "Skipping KDE/GNOME TDP applet setup on COSMIC"
     fi
   fi
 

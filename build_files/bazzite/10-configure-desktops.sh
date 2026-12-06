@@ -14,8 +14,10 @@ echo "==> Configuring desktop environment..."
 
 if [[ "${BASE_IMAGE_NAME}" == "kinoite" ]]; then
     /ctx/bazzite/desktop_env/configure-kde.sh
-else
+elif [[ "${BASE_IMAGE_NAME}" == "silverblue" ]]; then
     /ctx/bazzite/desktop_env/configure-gnome.sh
+elif [[ "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
+    /ctx/bazzite/desktop_env/configure-cosmic.sh
 fi
 
 # -- Install common packages --

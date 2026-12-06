@@ -2,7 +2,7 @@
 #
 # Configure display manager and desktop environment for Bazzite Deck.
 #
-# Installs sddm, removes conflicting packages, applies KDE or GNOME
+# Installs sddm, removes conflicting packages, applies KDE, GNOME, or COSMIC
 # presets based on the base image, and enables sddm as the default.
 #
 set -xeuo pipefail
@@ -23,27 +23,31 @@ dnf5 -y remove \
     ds-inhibit \
     plasma-login-manager
 
-# -- Configure KDE or GNOME presets --
-# Apply image-specific desktop presets: KDE on Kinoite, GNOME defaults otherwise.
+# -- Configure KDE, GNOME, or COSMIC presets --
+# Apply image-specific desktop presets.
 echo "==> Configuring desktop presets..."
 if [[ "${BASE_IMAGE_NAME}" == "kinoite" ]]; then
     dnf5 -y remove steamdeck-kde-presets-desktop
     dnf5 -y install steamdeck-kde-presets
-else
+elif [[ "${BASE_IMAGE_NAME}" == "silverblue" ]]; then
     ln -sf /usr/share/wallpapers/convergence.jxl /usr/share/backgrounds/default.jxl
     ln -sf /usr/share/wallpapers/convergence.jxl /usr/share/backgrounds/default-dark.jxl
     rm -f /usr/share/backgrounds/default.xml
     dnf5 -y remove malcontent-control
+elif [[ "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
+    echo "    No Deck desktop presets required for COSMIC."
 fi
 
-# -- Disable GDM on Silverblue --
-# GDM conflicts with sddm; disable it on Silverbase-derived images.
-echo "==> Disabling GDM on Silverblue..."
+# -- Disable native display managers --
+# GDM and cosmic-greeter conflict with sddm; disable them on derived images.
+echo "==> Disabling conflicting display managers..."
 if [[ "${BASE_IMAGE_NAME}" == "silverblue" ]]; then
     systemctl disable gdm.service
+elif [[ "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
+    systemctl disable cosmic-greeter.service
 fi
 
 # -- Enable sddm --
 # Activate sddm as the default display manager.
 echo "==> Enabling sddm..."
-systemctl enable sddm.service
+systemctl enable --force sddm.service

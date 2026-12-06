@@ -68,6 +68,7 @@ if [[ "${XDG_SESSION_TYPE}" = "wayland" ]]; then
         touch "$HOME/.config/bazzite/fixups/scaling_fixup"
       fi
     fi
+    
   elif [[ $BASE_IMAGE_NAME =~ "silverblue" ]]; then
     # Set scale on GNOME desktops, rotation tends to work without issue.
     if [ ! -f "$HOME/.config/bazzite/fixups/scaling_fixup" ]; then
@@ -78,6 +79,35 @@ if [[ "${XDG_SESSION_TYPE}" = "wayland" ]]; then
       elif /usr/libexec/hwsupport/needs-200-scale; then
         gnome-randr modify eDP --scale 2 \
           || gnome-randr modify eDP-1 --scale 2 \
+          || true
+      fi
+      touch "$HOME/.config/bazzite/fixups/scaling_fixup"
+    fi
+
+  elif [[ $BASE_IMAGE_NAME =~ "cosmic" ]]; then
+    # Fix rotation on handheld portrait panels if needed
+    if /usr/libexec/hwsupport/needs-right-rotation; then
+      cosmic-randr mode eDP --transform 90 \
+        || cosmic-randr mode eDP-1 --transform 90 \
+        || true
+    elif /usr/libexec/hwsupport/needs-left-rotation; then
+      cosmic-randr mode eDP --transform 270 \
+        || cosmic-randr mode eDP-1 --transform 270 \
+        || true
+    fi
+    # Set initial display scale on COSMIC desktops
+    if [ ! -f "$HOME/.config/bazzite/fixups/scaling_fixup" ]; then
+      if /usr/libexec/hwsupport/needs-100-scale; then
+        cosmic-randr mode eDP --scale 1 \
+          || cosmic-randr mode eDP-1 --scale 1 \
+          || true
+      elif /usr/libexec/hwsupport/needs-150-scale; then
+        cosmic-randr mode eDP --scale 1.5 \
+          || cosmic-randr mode eDP-1 --scale 1.5 \
+          || true
+      elif /usr/libexec/hwsupport/needs-200-scale; then
+        cosmic-randr mode eDP --scale 2 \
+          || cosmic-randr mode eDP-1 --scale 2 \
           || true
       fi
       touch "$HOME/.config/bazzite/fixups/scaling_fixup"

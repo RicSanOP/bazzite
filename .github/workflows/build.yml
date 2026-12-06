@@ -211,11 +211,16 @@ jobs:
 
           # TODO: remove testing here when we have cache on main branch
           # PR caches are useless and may wipe cache on main
-          if [[ "${IMAGE}" =~ "-deck" ]] && \
-             [[ ! "${IMAGE}" =~ "gnome" ]] && \
-             [[ "${EVENT_NAME}" != "pull_request" ]] && \
-             [[ "${REF_NAME}" == "main" || "${REF_NAME}" == "testing" ]]; then
-            ALLOW_CACHE_WRITE="true"
+          #if [[ "${IMAGE}" =~ "-deck" ]] && \
+          #   [[ ! "${IMAGE}" =~ "gnome" ]] && \
+          #   [[ ! "${IMAGE}" =~ "cosmic" ]] && \
+          #   [[ "${EVENT_NAME}" != "pull_request" ]] && \
+          #   [[ "${REF_NAME}" == "main" || "${REF_NAME}" == "testing" ]]; then
+          #  ALLOW_CACHE_WRITE="true"
+          #fi
+          if [[ "${IMAGE}" == "bazzite-cosmic" ]] && \
+             [[ "${EVENT_NAME}" != "pull_request" ]]; then
+             ALLOW_CACHE_WRITE="true"
           fi
 
           echo "cache_name=${CACHE_NAME}" >> "$GITHUB_OUTPUT"

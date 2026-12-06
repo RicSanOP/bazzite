@@ -20,11 +20,16 @@ if [[ "${BASE_IMAGE_NAME}" == "kinoite" ]]; then
         --set-key=Hidden \
         --set-value=true \
         /usr/share/applications/org.kde.foreground-booster.desktop
-else
+elif [[ "${BASE_IMAGE_NAME}" == "silverblue" ]]; then
     dnf5 -y swap \
         --repo terra-extras \
         uresourced uresourced-dmemcg
+elif [[ "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
+    dnf5 -y install \
+        --repo terra-extras \
+        uresourced-dmemcg
 fi
+
 
 # -- Install gaming stack --
 # Install gamescope, Proton, Wine, and related graphics libraries.

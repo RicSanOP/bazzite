@@ -50,10 +50,14 @@ case $lang in
 esac
 
 # Skip if there's no internet connection and Steam was updated at least once
-if [ ! -f $HOME/.local/share/Steam/steamclient.dll ] && ( curl --http1.1 -Ls https://store.steampowered.com/about | grep '<html' > /dev/null ); then
+if [ ! -f $HOME/.local/share/Steam/steamclient.dll ] && ( curl --http1.1 -Ls https://steampowered.com | grep '<html' > /dev/null ); then
     if [[ ${BASE_IMAGE_NAME} =~ "kinoite" ]]; then
         kdialog --title=Steam --icon=steam --msgbox="$info_text"
     elif [[ ${BASE_IMAGE_NAME} =~ "silverblue" ]]; then
         zenity --info --icon=steam --text="$info_text"
+    elif [[ ${BASE_IMAGE_NAME} =~ "cosmic" ]]; then
+        zenity --info --icon=steam --text="$info_text"
     fi
 fi
+
+

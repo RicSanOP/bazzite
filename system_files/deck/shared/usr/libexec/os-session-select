@@ -11,8 +11,13 @@ BASE_IMAGE_NAME=$(jq -r '."base-image-name"' < $IMAGE_INFO)
 
 if [[ "$BASE_IMAGE_NAME" == "kinoite" ]]; then
   desktop_session="plasma.desktop"
-else
+elif [[ "$BASE_IMAGE_NAME" == "silverblue" ]]; then
   desktop_session="gnome.desktop"
+elif [[ "$BASE_IMAGE_NAME" == "cosmic" ]]; then
+  desktop_session="cosmic.desktop"
+else
+  echo >&2 "!! Unknown base image '$BASE_IMAGE_NAME'"
+  exit 1
 fi
 
 die() { echo >&2 "!! $*"; exit 1; }

@@ -69,50 +69,89 @@ DEFAULTS = {
 LTS_KERNEL_VERSION = "6.18.64-ogc1.1.fc45"
 
 IMAGES: dict[str, dict] = {
-    "bazzite": {
-        "base_image_name": "kinoite",
+#    "bazzite": {
+#        "base_image_name": "kinoite",
+#        "container_target": "bazzite",
+#        "nvidia_base": "bazzite",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": False,
+#    },
+#    "bazzite-gnome": {
+#        "base_image_name": "silverblue",
+#        "container_target": "bazzite",
+#        "nvidia_base": "bazzite",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": False,
+#    },
+    "bazzite-cosmic": {
+        "base_image_name": "cosmic",
         "container_target": "bazzite",
         "nvidia_base": "bazzite",
         "nvidia_flavor": "nvidia-open",
         "install_nvidia": False,
     },
-    "bazzite-gnome": {
-        "base_image_name": "silverblue",
-        "container_target": "bazzite",
-        "nvidia_base": "bazzite",
-        "nvidia_flavor": "nvidia-open",
-        "install_nvidia": False,
-    },
-    "bazzite-deck": {
-        "base_image_name": "kinoite",
+#    "bazzite-deck": {
+#        "base_image_name": "kinoite",
+#        "container_target": "bazzite-deck",
+#        "nvidia_base": "bazzite-deck",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": False,
+#    },
+#    "bazzite-deck-gnome": {
+#        "base_image_name": "silverblue",
+#        "container_target": "bazzite-deck",
+#        "nvidia_base": "bazzite-deck",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": False,
+#    },
+    "bazzite-deck-cosmic": {
+        "base_image_name": "cosmic",
         "container_target": "bazzite-deck",
         "nvidia_base": "bazzite-deck",
         "nvidia_flavor": "nvidia-open",
         "install_nvidia": False,
     },
-    "bazzite-deck-gnome": {
-        "base_image_name": "silverblue",
-        "container_target": "bazzite-deck",
-        "nvidia_base": "bazzite-deck",
-        "nvidia_flavor": "nvidia-open",
-        "install_nvidia": False,
-    },
-    "bazzite-deck-nvidia": {
-        "base_image_name": "kinoite",
+#    "bazzite-deck-nvidia": {
+#        "base_image_name": "kinoite",
+#        "container_target": "bazzite-nvidia",
+#        "nvidia_base": "bazzite-deck",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": True,
+#    },
+#    "bazzite-deck-nvidia-gnome": {
+#        "base_image_name": "silverblue",
+#        "container_target": "bazzite-nvidia",
+#        "nvidia_base": "bazzite-deck",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": True,
+#    },
+    "bazzite-deck-nvidia-cosmic": {
+        "base_image_name": "cosmic",
         "container_target": "bazzite-nvidia",
         "nvidia_base": "bazzite-deck",
         "nvidia_flavor": "nvidia-open",
         "install_nvidia": True,
     },
-    "bazzite-deck-nvidia-gnome": {
-        "base_image_name": "silverblue",
-        "container_target": "bazzite-nvidia",
-        "nvidia_base": "bazzite-deck",
-        "nvidia_flavor": "nvidia-open",
-        "install_nvidia": True,
-    },
-    "bazzite-nvidia": {
-        "base_image_name": "kinoite",
+#    "bazzite-nvidia": {
+#        "base_image_name": "kinoite",
+#        "container_target": "bazzite-nvidia",
+#        "nvidia_base": "bazzite",
+#        "nvidia_flavor": "nvidia-lts",
+#        "install_nvidia": True,
+#        "kernel_flavor": "ogc-lts",
+#        "kernel_version": LTS_KERNEL_VERSION,
+#    },
+#    "bazzite-gnome-nvidia": {
+#        "base_image_name": "silverblue",
+#        "container_target": "bazzite-nvidia",
+#        "nvidia_base": "bazzite",
+#        "nvidia_flavor": "nvidia-lts",
+#        "install_nvidia": True,
+#        "kernel_flavor": "ogc-lts",
+#        "kernel_version": LTS_KERNEL_VERSION,
+#    },
+    "bazzite-cosmic-nvidia": {
+        "base_image_name": "cosmic",
         "container_target": "bazzite-nvidia",
         "nvidia_base": "bazzite",
         "nvidia_flavor": "nvidia-lts",
@@ -120,55 +159,69 @@ IMAGES: dict[str, dict] = {
         "kernel_flavor": "ogc-lts",
         "kernel_version": LTS_KERNEL_VERSION,
     },
-    "bazzite-gnome-nvidia": {
-        "base_image_name": "silverblue",
-        "container_target": "bazzite-nvidia",
-        "nvidia_base": "bazzite",
-        "nvidia_flavor": "nvidia-lts",
-        "install_nvidia": True,
-        "kernel_flavor": "ogc-lts",
-        "kernel_version": LTS_KERNEL_VERSION,
-    },
-    "bazzite-nvidia-open": {
-        "base_image_name": "kinoite",
+#    "bazzite-nvidia-open": {
+#        "base_image_name": "kinoite",
+#        "container_target": "bazzite-nvidia",
+#        "nvidia_base": "bazzite",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": True,
+#    },
+#    "bazzite-gnome-nvidia-open": {
+#        "base_image_name": "silverblue",
+#        "container_target": "bazzite-nvidia",
+#        "nvidia_base": "bazzite",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": True,
+#    },
+    "bazzite-cosmic-nvidia-open": {
+        "base_image_name": "cosmic",
         "container_target": "bazzite-nvidia",
         "nvidia_base": "bazzite",
         "nvidia_flavor": "nvidia-open",
         "install_nvidia": True,
     },
-    "bazzite-gnome-nvidia-open": {
-        "base_image_name": "silverblue",
-        "container_target": "bazzite-nvidia",
-        "nvidia_base": "bazzite",
-        "nvidia_flavor": "nvidia-open",
-        "install_nvidia": True,
-    },
-    "bazzite-dx": {
-        "base_image_name": "kinoite",
+#    "bazzite-dx": {
+#        "base_image_name": "kinoite",
+#        "container_target": "bazzite-dx",
+#        "nvidia_base": "bazzite-deck",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": False,
+#        "build_dx": True,
+#    },
+#    "bazzite-dx-gnome": {
+#        "base_image_name": "silverblue",
+#        "container_target": "bazzite-dx",
+#        "nvidia_base": "bazzite-deck",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": False,
+#        "build_dx": True,
+#    },
+    "bazzite-dx-cosmic": {
+        "base_image_name": "cosmic",
         "container_target": "bazzite-dx",
         "nvidia_base": "bazzite-deck",
         "nvidia_flavor": "nvidia-open",
         "install_nvidia": False,
         "build_dx": True,
     },
-    "bazzite-dx-gnome": {
-        "base_image_name": "silverblue",
-        "container_target": "bazzite-dx",
-        "nvidia_base": "bazzite-deck",
-        "nvidia_flavor": "nvidia-open",
-        "install_nvidia": False,
-        "build_dx": True,
-    },
-    "bazzite-dx-nvidia": {
-        "base_image_name": "kinoite",
-        "container_target": "bazzite-dx",
-        "nvidia_base": "bazzite-deck",
-        "nvidia_flavor": "nvidia-open",
-        "install_nvidia": True,
-        "build_dx": True,
-    },
-    "bazzite-dx-nvidia-gnome": {
-        "base_image_name": "silverblue",
+#    "bazzite-dx-nvidia": {
+#        "base_image_name": "kinoite",
+#        "container_target": "bazzite-dx",
+#        "nvidia_base": "bazzite-deck",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": True,
+#        "build_dx": True,
+#    },
+#    "bazzite-dx-nvidia-gnome": {
+#        "base_image_name": "silverblue",
+#        "container_target": "bazzite-dx",
+#        "nvidia_base": "bazzite-deck",
+#        "nvidia_flavor": "nvidia-open",
+#        "install_nvidia": True,
+#        "build_dx": True,
+#    },
+    "bazzite-dx-nvidia-cosmic": {
+        "base_image_name": "cosmic",
         "container_target": "bazzite-dx",
         "nvidia_base": "bazzite-deck",
         "nvidia_flavor": "nvidia-open",
@@ -177,7 +230,7 @@ IMAGES: dict[str, dict] = {
     },
 }
 
-DEFAULT_IMAGE = "bazzite"
+DEFAULT_IMAGE = "bazzite-cosmic"
 
 IMAGE_LABELS = {
     "io.artifacthub.package.logo-url": "https://raw.githubusercontent.com/ublue-os/bazzite/main/repo_content/logo.png",
@@ -386,6 +439,8 @@ class Variant:
 
     @property
     def base_image(self) -> str:
+        if self.base_image_name == "cosmic":
+            return f"ghcr.io/blue-build/base-images/fedora-cosmic:{self.fedora_version}"
         return f"{PULL_REGISTRY}/{self.base_image_name}-{self.base_image_flavor}:{self.fedora_version}"
 
     @property

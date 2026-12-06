@@ -97,6 +97,8 @@ jobs:
 
           if [[ "${{ matrix.image_name }}" =~ "gnome" ]]; then
             FLATPAK_DIR_SHORTNAME="gnome_flatpaks"
+          elif [[ "${{ matrix.image_name }}" =~ "cosmic" ]]; then
+            FLATPAK_DIR_SHORTNAME="cosmic_flatpaks"
           fi
 
           echo "flatpak-dir-shortname=${FLATPAK_DIR_SHORTNAME}" >> $GITHUB_OUTPUT
@@ -122,9 +124,11 @@ jobs:
           ref="${ref/-deck/}"
           ref="${ref/-nvidia-open/}"
           ref="${ref/-nvidia/}"
-          # Handle naming mismatch: deck uses nvidia-gnome, non-deck uses gnome-nvidia
+          # Handle naming mismatch: deck uses nvidia-gnome/nvidia-cosmic, non-deck uses gnome-nvidia/cosmic-nvidia
           if [[ "$ref" == "bazzite-nvidia-gnome" ]]; then
             ref="bazzite-gnome-nvidia"
+          elif [[ "$ref" == "bazzite-nvidia-cosmic" ]]; then
+            ref="bazzite-cosmic-nvidia"
           fi
           echo "ref=${ref}" >> $GITHUB_OUTPUT
 

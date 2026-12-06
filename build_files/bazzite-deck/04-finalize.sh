@@ -19,7 +19,7 @@ echo "==> Configuring desktop autostart..."
 mkdir -p "/etc/xdg/autostart"
 mv "/etc/skel/.config/autostart/steam.desktop" "/etc/xdg/autostart/steam.desktop"
 
-if [[ "${BASE_IMAGE_NAME}" == "silverblue" ]]; then
+if [[ "${BASE_IMAGE_NAME}" == "silverblue" || "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
     desktop-file-edit --set-key=Exec \
         --set-value='/usr/bin/sh -c "sleep 5; exec /usr/bin/bazzite-steam -silent"' \
         /etc/xdg/autostart/steam.desktop
@@ -44,9 +44,12 @@ if [[ "${BASE_IMAGE_NAME}" == "kinoite" ]]; then
         's|Exec=.*|Exec=/usr/bin/return-to-gamemode|' \
         /etc/skel/Desktop/Return.desktop
     printf "\n[session]\ndesktop = \"plasma.desktop\"\n" >> /usr/share/steamos-manager/platform.toml
-else
+elif [[ "${BASE_IMAGE_NAME}" == "silverblue" ]]; then
     printf "\n[session]\ndesktop = \"gnome.desktop\"\n" >> /usr/share/steamos-manager/platform.toml
+elif [[ "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
+    printf "\n[session]\ndesktop = \"cosmic.desktop\"\n" >> /usr/share/steamos-manager/platform.toml
 fi
+
 
 printf "[scx]\nscx_service = \"scx_loader.service\"\n" >> /usr/share/steamos-manager/platform.toml
 

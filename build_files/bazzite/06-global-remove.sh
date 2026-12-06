@@ -25,8 +25,10 @@ declare -a REMOVE_GLOBAL=(
 declare -a REMOVE_KDE=()
 
 # Packages to remove on GNOME (Silverblue).
-declare -a REMOVE_GNOME=(
-)
+declare -a REMOVE_GNOME=()
+
+# Packages to remove on COSMIC.
+declare -a REMOVE_COSMIC=()
 
 # -- Build the removal list based on the base image --
 echo "==> Building removal list for '${BASE_IMAGE_NAME}'..."
@@ -35,6 +37,10 @@ if [[ "${BASE_IMAGE_NAME}" == "kinoite" ]]; then
     REMOVE_ALL=( "${REMOVE_KDE[@]}" "${REMOVE_GLOBAL[@]}" )
 elif [[ "${BASE_IMAGE_NAME}" == "silverblue" ]]; then
     REMOVE_ALL=( "${REMOVE_GNOME[@]}" "${REMOVE_GLOBAL[@]}" )
+elif [[ "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
+    REMOVE_ALL=( "${REMOVE_COSMIC[@]}" "${REMOVE_GLOBAL[@]}" )
+else
+    REMOVE_ALL=( "${REMOVE_GLOBAL[@]}" )
 fi
 
 # -- Remove the packages --

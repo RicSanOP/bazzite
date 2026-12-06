@@ -32,6 +32,8 @@ fi
 # Determine desktop environment
 if [[ ${BASE_IMAGE} == *-gnome* ]]; then
     desktop_env="gnome"
+elif [[ ${BASE_IMAGE} == *-cosmic* ]]; then
+    desktop_env="cosmic"
 else
     desktop_env="kde"
 fi
@@ -43,6 +45,9 @@ cp -a /src/system_files/shared/. /
 if [[ "$desktop_env" == "gnome" ]]; then
     echo "Copying GNOME-specific system files..."
     cp -a /src/system_files/gnome/. /
+elif [[ "$desktop_env" == "cosmic" ]]; then
+    echo "Copying COSMIC-specific system files..."
+    cp -a /src/system_files/cosmic/. /
 elif [[ "$desktop_env" == "kde" ]]; then
     echo "Copying KDE-specific system files..."
     cp -a /src/system_files/kde/. /
@@ -60,8 +65,10 @@ DRACUT_NO_XATTR=1 dracut -v --force --reproducible --no-hostonly \
 
 # Install livesys-scripts and configure them
 dnf install -y livesys-scripts
-if [[ ${BASE_IMAGE} == *-gnome* ]]; then
+if [[ "$desktop_env" == "gnome" ]]; then
     sed -i "s/^livesys_session=.*/livesys_session=gnome/" /etc/sysconfig/livesys
+elif [[ "$desktop_env" == "cosmic" ]]; then
+    sed -i "s/^livesys_session=.*/livesys_session=cosmic/" /etc/sysconfig/livesys
 else
     sed -i "s/^livesys_session=.*/livesys_session=kde/" /etc/sysconfig/livesys
 fi

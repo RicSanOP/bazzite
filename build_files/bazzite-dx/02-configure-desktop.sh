@@ -22,10 +22,10 @@ dnf5 install --enable-repo="copr:copr.fedorainfracloud.org:ublue-os:bazzite" -y 
 systemctl enable ds-inhibit.service
 
 if [[ "${BASE_IMAGE_NAME}" == "silverblue" ]]; then
-    systemctl enable gdm.service
-else
+    systemctl enable --force gdm.service
+elif [[ "${BASE_IMAGE_NAME}" == "kinoite" ]]; then
     dnf5 install -y plasma-login-manager
-    systemctl enable plasmalogin.service
+    systemctl enable --force plasmalogin.service
     sed -i -E \
         -e 's/^(action\/switch_user)=false/\1=true/' \
         -e 's/^(action\/start_new_session)=false/\1=true/' \
@@ -39,7 +39,12 @@ else
         variant+=" (NVIDIA)"
     fi
     sed -i \
-        -e 's|^Website=.*|Website=https://dev.bazzite.gg|' \
+        -e 's|^Website=.*|Website=https://bazzite.gg|' \
         -e "s|^Variant=.*|Variant=${variant}|" \
         /etc/xdg/kcm-about-distrorc
+elif [[ "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
+    systemctl enable --force cosmic-greeter.service
+    rm -f \
+        /etc/greetd/config.toml.bak \
+        /etc/systemd/system/cosmic-greeter.service.d/autologin.conf
 fi

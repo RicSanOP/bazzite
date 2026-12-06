@@ -40,10 +40,16 @@ VARIANTS=(
   "bazzite-gnome-nvidia"
   "bazzite-gnome-nvidia-open"
   "bazzite-deck-gnome"
+  "bazzite-cosmic"
+  "bazzite-cosmic-nvidia"
+  "bazzite-cosmic-nvidia-open"
+  "bazzite-deck-cosmic"
   "bazzite-dx"
   "bazzite-dx-gnome"
+  "bazzite-dx-cosmic"
   "bazzite-dx-nvidia"
   "bazzite-dx-nvidia-gnome"
+  "bazzite-dx-nvidia-cosmic"
 )
 
 # Utility functions
@@ -66,13 +72,21 @@ current_de() {
     echo "gnome"
   elif [[ "$XDG_CURRENT_DESKTOP" == *"KDE"* ]] || [[ "$DESKTOP_SESSION" == *"plasma"* ]] || command -v plasmashell >/dev/null 2>&1; then
     echo "kde"
+  elif [[ "$XDG_CURRENT_DESKTOP" == *"COSMIC"* ]] || [[ "$DESKTOP_SESSION" == *"cosmic"* ]] || command -v cosmic-comp >/dev/null 2>&1; then
+    echo "cosmic"
   else
     echo "unknown" # if either of the above are not detected, we can still serve warnings for custom image rebases
   fi
 }
 
 target_de() {
-  [[ "$1" == *"gnome"* ]] && echo "GNOME" || echo "KDE/Plasma"
+  if [[ "$1" == *"cosmic"* ]]; then
+    echo "COSMIC"
+  elif [[ "$1" == *"gnome"* ]]; then
+    echo "GNOME"
+  else
+    echo "KDE/Plasma"
+  fi
 }
 
 signing_scheme() {
@@ -89,8 +103,9 @@ warn_if_de_mismatch() {
   local msg=""
   
   case "$current" in
+    "cosmic") [[ "$target_img" != *"cosmic"* ]] && warn=true && msg="You're running COSMIC but switching to $target ($target_img)" ;;
     "gnome") [[ "$target_img" != *"gnome"* ]] && warn=true && msg="You're running GNOME but switching to $target ($target_img)" ;;
-    "kde") [[ "$target_img" == *"gnome"* ]] && warn=true && msg="You're running KDE/Plasma but switching to $target ($target_img)" ;;
+    "kde") [[ "$target_img" == *"gnome"* || "$target_img" == *"cosmic"* ]] && warn=true && msg="You're running KDE/Plasma but switching to $target ($target_img)" ;;
   esac
   
   if [[ "$warn" == true ]]; then
