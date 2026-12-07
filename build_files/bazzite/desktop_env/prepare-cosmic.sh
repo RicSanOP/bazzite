@@ -27,3 +27,7 @@ fi
 if rpm -q ublue-os-udev-rules >/dev/null 2>&1; then
     dnf5 -y remove ublue-os-udev-rules
 fi
+
+# -- Prevent dnf5 from hanging on stalled Fedora Rawhide mirrors --
+dnf5 config-manager setopt timeout=15 minrate=50k retries=5
+
