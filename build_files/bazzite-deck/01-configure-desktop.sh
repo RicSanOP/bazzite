@@ -13,7 +13,7 @@ trap 'echo "::endgroup::"' EXIT
 # -- Install sddm display manager --
 # Replace the default display manager with sddm for Bazzite.
 echo "==> Installing sddm display manager..."
-dnf5 -y install sddm
+dnf5 -y -v --setopt=debuglevel=10 install sddm
 
 # -- Remove conflicting packages --
 # Remove packages that conflict with the Bazzite desktop experience.
