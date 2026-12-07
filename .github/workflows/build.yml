@@ -66,7 +66,7 @@ jobs:
   # image lands on the same tag even if only some of them already have it.
   compute-matrix:
     name: Compute build matrix
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     outputs:
@@ -91,7 +91,7 @@ jobs:
   push-ghcr:
     name: Make
     needs: [compute-matrix, shellcheck, just-syntax-check]
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
     continue-on-error: false
     permissions:
       actions: read

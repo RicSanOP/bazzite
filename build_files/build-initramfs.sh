@@ -21,7 +21,7 @@ fi
 
 # Retrieve the installed kernel version with architecture using dnf5.
 QUALIFIED_KERNEL="$(
-    dnf5 -v --setopt=debuglevel=10 repoquery \
+    dnf5 repoquery \
         --installed \
         --queryformat='%{evr}.%{arch}' \
         "kernel${KERNEL_SUFFIX:+-${KERNEL_SUFFIX}}"
