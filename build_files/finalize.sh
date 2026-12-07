@@ -235,6 +235,7 @@ assign_chunk bazzite-desktop-config quarterly \
     /etc/skel/.config/gtk-4.0/{gtk,kde_window_geometry}.css \
     /etc/skel/.config/kcminputrc \
     /etc/skel/.config/autostart/bazzite-portal.desktop \
+    /etc/skel/.config/cosmic \
     /etc/skel/.local/share/org.gnome.Ptyxis/palettes/{vapor,vgui2}.palette \
     /etc/skel/.var/app/com.ranfdev.DistroShelf/config/glib-2.0/settings/keyfile \
     /etc/xdg/QtProject/qtlogging.ini \
@@ -300,6 +301,7 @@ assign_chunk bazzite-gamescope-session monthly \
     /usr/lib/systemd/system/steam-web-debug-portforward.{service,socket} \
     /usr/libexec/os-session-select \
     /usr/share/applications/gamescope.desktop \
+    /usr/share/applications/{gamescope,return-to-gamemode}.desktop \
     /usr/share/gamescope/scripts/00-gamescope/displays/gpd.win4.lcd.lua \
     /usr/share/polkit-1/actions/org.bazzite.policykit.gamescope-session.policy \
     /usr/share/polkit-1/rules.d/{10-gamescope-session,bazzite-autologin}.rules
@@ -353,6 +355,7 @@ assign_chunk bazzite-virtualization-config quarterly \
     /usr/share/containers/systemd/cockpit-container.container
 
 assign_chunk bazzite-nvidia monthly \
+    /etc/profile.d/proton_gaming.sh \
     /usr/bin/dlss-swapper{,-dll} \
     /usr/lib/modprobe.d/nvidia-{deck,power}.conf \
     /usr/lib/systemd/system/ublue-nvctk-cdi.service \
