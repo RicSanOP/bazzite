@@ -28,5 +28,13 @@ if rpm -q ublue-os-udev-rules >/dev/null 2>&1; then
     dnf5 -y remove ublue-os-udev-rules
 fi
 
-# -- Remove /usr/bin/dnf symlink so overrides/usr/bin/dnf doesn't overwrite /usr/bin/dnf5 --
-rm -f /usr/bin/dnf
+# -- Replace /usr/bin/dnf symlink with a regular wrapper file so:
+#    1) early scripts calling `dnf` (e.g. 00-version-lock.sh) still work, and
+#    2) `cp --force` of system_files/overrides/usr/bin/dnf later in build.sh
+#       does not follow the symlink and overwrite the /usr/bin/dnf5 binary.
+if [[ -L /usr/bin/dnf ]]; then
+    rm -f /usr/bin/dnf
+    printf '#!/usr/bin/bash\nexec /usr/bin/dnf5 "$@"\n' > /usr/bin/dnf
+    chmod 0755 /usr/bin/dnf
+fi
+
