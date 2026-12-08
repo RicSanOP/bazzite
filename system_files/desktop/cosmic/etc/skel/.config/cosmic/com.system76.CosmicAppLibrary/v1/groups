@@ -1,0 +1,60 @@
+[
+    (
+        name: "Library Home",
+        icon: "user-home-symbolic",
+        filter: AppIds([
+            "org.mozilla.firefox",
+            "steam",
+            "net.lutris.Lutris",
+            "io.github.kolunmi.Bazaar",
+            "io.github.ublue_os.yafti_gtk",
+            "com.vysp3r.ProtonPlus",
+            "net.davidotek.pupgui2",
+            "com.github.Matoking.protontricks",
+            "com.github.tchx84.Flatseal",
+            "io.github.flattool.Warehouse",
+            "com.ranfdev.DistroShelf",
+            "io.missioncenter.MissionCenter",
+            "com.system76.CosmicTerm",
+            "com.system76.CosmicFiles",
+            "com.system76.CosmicEdit",
+            "com.system76.CosmicSettings",
+        ]),
+    ),
+    (
+        name: "Gaming",
+        icon: "input-gaming-symbolic",
+        filter: Categories(
+            categories: ["Game"],
+            exclude: [],
+            include: [],
+        ),
+    ),
+    (
+        name: "Office",
+        icon: "applications-office-symbolic",
+        filter: Categories(
+            categories: ["Office"],
+            exclude: [],
+            include: [],
+        ),
+    ),
+    (
+        name: "System",
+        icon: "applications-system-symbolic",
+        filter: Categories(
+            categories: ["System", "Settings"],
+            exclude: [],
+            include: [],
+        ),
+    ),
+    (
+        name: "Utilities",
+        icon: "applications-utilities-symbolic",
+        filter: Categories(
+            categories: ["Utility"],
+            exclude: [],
+            include: [],
+        ),
+    ),
+]
