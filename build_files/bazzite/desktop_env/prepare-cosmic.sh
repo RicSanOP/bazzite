@@ -70,3 +70,10 @@ if ! grep -q fedora-multimedia <(dnf5 repolist); then
         dnf5 config-manager addrepo --from-repofile="https://negativo17.org/repos/fedora-multimedia.repo"
 fi
 dnf5 config-manager setopt fedora-multimedia.priority=90
+
+# -- 9. Replace BlueBuild's container policy.json with ublue-os-signing's policy and remove /usr/etc
+# (ublue-os/main's post-install.sh removes /usr/etc so `bootc container lint` passes)
+if [[ -d /usr/etc ]]; then
+    cp -rf /usr/etc/. /etc/
+    rm -rf /usr/etc
+fi
