@@ -48,3 +48,9 @@ elif [[ "${BASE_IMAGE_NAME}" == "cosmic" ]]; then
         /etc/greetd/config.toml.bak \
         /etc/systemd/system/cosmic-greeter.service.d/autologin.conf
 fi
+
+# Restore desktop-specific 80-gpu-reset.rules overwritten by the Deck base image
+install -D -m 0644 \
+    "/tmp/system_files/desktop/${BASE_IMAGE_NAME}/usr/lib/udev/rules.d/80-gpu-reset.rules" \
+    /usr/lib/udev/rules.d/80-gpu-reset.rules
+
