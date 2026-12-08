@@ -7,9 +7,13 @@
 #
 set -xeuo pipefail
 
-# -- Install COSMIC packages --
-# Install supporting utilities for the COSMIC desktop environment.
-echo "==> Installing COSMIC packages..."
+echo "::group::Configure COSMIC desktop environment"
+trap 'echo "::endgroup::"' EXIT
+
+# Ensure cosmic-greeter display manager is active
+systemctl enable cosmic-greeter
+# Enable ublue-os bootc CA trust & crypto-policies update services
+systemctl enable bootc-update-ca-trust.service bootc-update-crypto-policies.service
 
 dnf5 -y install \
     gnome-disk-utility \
