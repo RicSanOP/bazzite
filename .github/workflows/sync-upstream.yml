@@ -18,6 +18,7 @@ jobs:
         with:
           ref: cosmic
           fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN }}
 
       - name: Fetch and merge upstream/main
         id: merge
@@ -49,5 +50,5 @@ jobs:
       - name: Trigger Build Bazzite workflow
         if: steps.merge.outputs.merged == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: gh workflow run build.yml --repo "${{ github.repository }}" --ref cosmic
