@@ -100,7 +100,7 @@ jobs:
       artifact-metadata: write
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix: ${{ fromJson(needs.compute-matrix.outputs.matrix) }}
     steps:
       - name: Show disk space
